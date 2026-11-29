@@ -1,0 +1,153 @@
+{{page-title 'IC Calendar'}}
+
+<h1>IC Calendar</h1>
+
+<div class="action-buttons">
+  <button type="button" class="btn btn-secondary" {{on 'click' this.previousMonth}}>&lsaquo; Month</button>
+  <button type="button" class="btn btn-secondary" {{on 'click' this.jumpToToday}}>Today</button>
+  <button type="button" class="btn btn-secondary" {{on 'click' this.nextMonth}}>Month &rsaquo;</button>
+</div>
+
+<h2>{{this.monthName}} 202X</h2>
+
+<div class="ic-calendar-panel">
+  <table class="table ic-calendar">
+    <thead>
+      <tr>
+        {{#each this.weekdayNames as |dayName|}}
+          <th>{{dayName}}</th>
+        {{/each}}
+      </tr>
+    </thead>
+    <tbody>
+      {{#each this.weeks as |week|}}
+        <tr>
+          {{#each week as |cell|}}
+            <td class="ic-calendar-cell {{if cell.blank 'ic-calendar-cell-empty'}} {{if cell.isToday 'ic-calendar-cell-today'}}">
+              {{#unless cell.blank}}
+                <div class="ic-calendar-day">{{cell.day}}</div>
+                {{#each cell.entries as |entry|}}
+                  <span class="ic-calendar-chip" title={{if entry.rule_label entry.rule_label entry.date_range}}>{{entry.title}}</span>
+                {{/each}}
+              {{/unless}}
+            </td>
+          {{/each}}
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>
+
+<h2>Entries in {{this.monthName}}</h2>
+
+{{#if this.monthEntries.length}}
+  {{#each this.monthEntries as |item|}}
+    <div class="ic-calendar-detail">
+      <h3>{{item.entry.title}}</h3>
+      <p>
+        <b>Dates:</b> {{item.dateRange}}
+        {{#if item.entry.rule_label}}
+          ({{item.entry.rule_label}}{{#if item.entry.end_rule_label}} to {{item.entry.end_rule_label}}{{/if}})
+        {{else if item.entry.repeats_annually}}
+          (every year)
+        {{/if}}
+        {{#if item.entry.category_name}} &mdash; {{item.entry.category_name}}{{/if}}
+      </p>
+      {{#if item.entry.description}}
+        <div class="ic-calendar-description">
+          <AnsiFormat @text={{item.entry.description}} />
+        </div>
+      {{/if}}
+
+      {{#if this.model.can_manage}}
+        <div class="action-buttons">
+          <button type="button" class="btn btn-secondary btn-sm" {{on 'click' (fn this.startEdit item.entry)}}>Edit</button>
+          <button type="button" class="btn btn-warning btn-sm" {{on 'click' (fn this.confirmDelete item.entry)}}>Delete</button>
+        </div>
+      {{/if}}
+    </div>
+  {{/each}}
+{{else}}
+  <p>No calendar entries this month.</p>
+{{/if}}
+
+{{#if this.model.can_manage}}
+  <hr>
+
+  <div class="ic-calendar-admin">
+    <h2>{{if this.editingId 'Edit Entry' 'Add Entry'}}</h2>
+
+    <div class="form-item">
+      <div class="form-item-label">
+        Title:
+      </div>
+      <div class="form-item-entry">
+        <Input @type="text" size={{40}} @value={{this.formTitle}} placeholder="Founders' Day" />
+      </div>
+    </div>
+
+    <div class="form-item">
+      <div class="form-item-label">
+        Start:
+      </div>
+      <div class="form-item-entry">
+        <Input @type="text" size={{40}} @value={{this.formStart}} placeholder="03/21 or third saturday of march" />
+        <p class="hint">A month and day in the game's own format (or MM/DD), or a floating date like <code>third saturday of march</code> or <code>last friday of october</code>.</p>
+      </div>
+    </div>
+
+    <div class="form-item">
+      <div class="form-item-label">
+        End:
+      </div>
+      <div class="form-item-entry">
+        <Input @type="text" size={{40}} @value={{this.formEnd}} placeholder="Optional" />
+        <p class="hint">Leave blank for a single-day entry. Floating dates work here too.</p>
+      </div>
+    </div>
+
+    <div class="form-item">
+      <div class="form-item-label">
+        Category:
+      </div>
+      <div class="form-item-entry">
+        <PowerSelect @selected={{this.formCategory}} @options={{this.model.categories}} @searchField="name" @onChange={{this.categoryChanged}} as |category|>
+          {{category.name}}
+        </PowerSelect>
+      </div>
+    </div>
+
+    <div class="form-item">
+      <div class="form-item-label">
+        Repeats:
+      </div>
+      <div class="form-item-entry">
+        <label>
+          <Input @type="checkbox" @checked={{this.formRepeat}} />
+          Every year
+        </label>
+        <p class="hint">Floating dates always repeat every year.</p>
+      </div>
+    </div>
+
+    <div class="form-item">
+      <div class="form-item-label">
+        Description:
+      </div>
+      <div class="form-item-entry">
+        <Textarea @value={{this.formDescription}} rows="3" cols="60" />
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button type="button" class="btn btn-primary" {{on 'click' this.saveEntry}}>{{if this.editingId 'Save' 'Add'}}</button>
+      <button type="button" class="btn btn-secondary" {{on 'click' this.cancelForm}}>Clear</button>
+    </div>
+  </div>
+{{/if}}
+
+<FlashMessages />
+
+<BsModalSimple @title="Confirm Delete" @closeTitle="Cancel" @submitTitle="Confirm" @size={{null}} @fade={{true}} @open={{this.actionConfirmationVisible}} @onSubmit={{this.deleteEntry}} @onHide={{this.hideActionConfirmation}}>
+  You're about to delete the calendar entry "{{this.pendingDelete.title}}". This cannot be undone. Are you sure?
+</BsModalSimple>

@@ -1,0 +1,58 @@
+<style>
+  a[href="#background"].nav-link { display: none !important; }
+  #background.tab-pane { display: none !important; }
+</style>
+
+<div id="personapowerssheet" class="tab-pane fade show">
+  {{#if @char.personapowers_locked}}
+    <p class="text-muted">
+      This sheet is locked now that the app has been approved. Ask staff if
+      something needs to change.
+    </p>
+  {{/if}}
+
+  <h4>Daily Footprint</h4>
+  {{#if @char.personapowers_locked}}
+    <Textarea @value={{@char.custom.daily_footprint}} cols={{80}} rows={{6}}
+      disabled={{true}} />
+  {{else}}
+    <MarkdownEditor @text={{@char.custom.daily_footprint}} rows={{6}} />
+  {{/if}}
+
+  <h4>Civilian Life</h4>
+  {{#if @char.personapowers_locked}}
+    <Textarea @value={{@char.custom.civilian_life}} cols={{80}} rows={{6}}
+      disabled={{true}} />
+  {{else}}
+    <MarkdownEditor @text={{@char.custom.civilian_life}} rows={{6}} />
+  {{/if}}
+
+  <h4>Background</h4>
+  {{#unless @char.show_background_tab}}
+    <p class="hint">
+      The background is set during chargen. Only staff can change it afterwards.
+    </p>
+  {{/unless}}
+  {{#if @char.show_background_tab}}
+    <MarkdownEditor @text={{@char.background}} rows={{10}} />
+  {{else}}
+    <Textarea @value={{@char.background}} cols={{80}} rows={{10}}
+      disabled={{true}} />
+  {{/if}}
+
+  <h4>Magical Kit Summary</h4>
+  {{#if @char.personapowers_locked}}
+    <Textarea @value={{@char.custom.magical_kit}} cols={{80}} rows={{6}}
+      disabled={{true}} />
+  {{else}}
+    <MarkdownEditor @text={{@char.custom.magical_kit}} rows={{6}} />
+  {{/if}}
+
+  <h4>OOC Notes</h4>
+  {{#if @char.personapowers_locked}}
+    <Textarea @value={{@char.custom.ooc_notes}} cols={{80}} rows={{6}}
+      disabled={{true}} />
+  {{else}}
+    <MarkdownEditor @text={{@char.custom.ooc_notes}} rows={{6}} />
+  {{/if}}
+</div>

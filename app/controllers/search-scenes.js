@@ -14,6 +14,7 @@ export default Controller.extend({
   searchTag: '',
   searchType: 'All',
   searchDate: '',
+  searchOocDate: '',
   searchResults: null,
   searchInProgress: false,
   page: 1,
@@ -25,6 +26,7 @@ export default Controller.extend({
     this.set('searchTag', '');
     this.set('searchType', 'All');
     this.set('searchDate', '');
+    this.set('searchOocDate', '');
     this.set('searchLocation', '');
     this.set('searchResults', null);
     this.set('searchInProgress', false);
@@ -65,6 +67,7 @@ export default Controller.extend({
       searchTitle: this.searchTitle,
       searchTag: this.searchTag,
       searchDate: this.searchDate,
+      searchOocDate: this.searchOocDate,
       searchType: this.searchType,
       searchLocation: this.searchLocation,
       page: this.page,

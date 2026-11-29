@@ -9,10 +9,12 @@ export default Component.extend({
     this.set('updateCallback', function() { return self.onUpdate(); } );
   },
   
-  onUpdate: function() {
-    // Return a hash containing your data.  Character data will be in 'char'.  For example:
-    // 
-    // return { goals: this.get('char.custom.goals') };
-    return {};
-  }
+onUpdate: function() {
+  return {
+    daily_footprint: this.get('char.custom.daily_footprint'),
+    civilian_life: this.get('char.custom.civilian_life'),
+    magical_kit: this.get('char.custom.magical_kit'),
+    ooc_notes: this.get('char.custom.ooc_notes')
+  };
+}
 });

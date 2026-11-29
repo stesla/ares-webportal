@@ -1,0 +1,41 @@
+{{#if @cgInfo.hide_misc_tab}}
+  <style>
+    a[href="#misc"].nav-link { display: none !important; }
+    #misc.tab-pane { display: none !important; }
+  </style>
+{{/if}}
+
+<style>
+  .tab-content .persona-powers-chargen { display: none; padding-top: 1rem; }
+
+  .tab-content #bg.active ~ .persona-powers-chargen,
+  .tab-content #bg.active ~ * .persona-powers-chargen { display: block; }
+</style>
+
+<div class="persona-powers-chargen">
+
+  <h4>Daily Footprint</h4>
+  {{#if @cgInfo.daily_footprint_blurb}}
+    <p class="cg-tip"><AnsiFormat @text={{@cgInfo.daily_footprint_blurb}} /></p>
+  {{/if}}
+  <MarkdownEditor @text={{@char.custom.daily_footprint}} rows={{6}} />
+
+  <h4>Civilian Life</h4>
+  {{#if @cgInfo.civilian_life_blurb}}
+    <p class="cg-tip"><AnsiFormat @text={{@cgInfo.civilian_life_blurb}} /></p>
+  {{/if}}
+  <MarkdownEditor @text={{@char.custom.civilian_life}} rows={{6}} />
+
+  <h4>Magical Kit Summary</h4>
+  {{#if @cgInfo.magical_kit_blurb}}
+    <p class="cg-tip"><AnsiFormat @text={{@cgInfo.magical_kit_blurb}} /></p>
+  {{/if}}
+  <MarkdownEditor @text={{@char.custom.magical_kit}} rows={{6}} />
+
+  <h4>OOC Notes</h4>
+  {{#if @cgInfo.ooc_notes_blurb}}
+    <p class="cg-tip"><AnsiFormat @text={{@cgInfo.ooc_notes_blurb}} /></p>
+  {{/if}}
+  <MarkdownEditor @text={{@char.custom.ooc_notes}} rows={{6}} />
+
+</div>

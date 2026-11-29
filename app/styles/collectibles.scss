@@ -1,0 +1,91 @@
+.collectible-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.collectible-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border-top: 3px solid var(--bs-primary);
+}
+
+.collectible-card:hover {
+  box-shadow: 0 4px 12px rgba(var(--bs-body-color-rgb), 0.15);
+}
+
+.collectible-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.collectible-card-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--bs-emphasis-color, var(--bs-body-color));
+}
+
+.collectible-badge {
+  flex: 0 0 auto;
+  padding: 0.1rem 0.55rem;
+  border-radius: 1rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background-color: rgba(var(--bs-primary-rgb), 0.15);
+  color: var(--bs-primary);
+}
+
+.collectible-badge.is-free {
+  background-color: var(--bs-secondary-bg);
+  color: var(--bs-secondary-color);
+}
+
+.collectible-card-description {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--bs-body-color);
+}
+
+.collectible-card-holder {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--bs-secondary-color);
+}
+
+.collectible-card-nobody {
+  font-style: italic;
+}
+
+.collectible-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.collectible-manage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.collectible-manage-panel {
+  padding: 0.9rem 1rem;
+}
+
+.collectible-manage-panel h3 {
+  margin-top: 0;
+  font-size: 1rem;
+  color: var(--bs-emphasis-color, var(--bs-body-color));
+}

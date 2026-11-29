@@ -1,0 +1,8 @@
+<div class="sidebar-box {{this.boxStyle}}">
+  <div class="sidebar-heading">
+    <h2>Collectibles <i class="fas fa-gem" aria-hidden="true"></i></h2>
+  </div>
+  <p>
+    <LinkTo @route="collectibles">See who has what</LinkTo>
+  </p>
+</div>

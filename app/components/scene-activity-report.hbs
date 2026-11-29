@@ -1,0 +1,106 @@
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="row g-3 align-items-end">
+      <div class="col-md">
+        <h2 class="h5 card-title mb-1">Scene Activity</h2>
+        <p class="card-text text-muted mb-0">A character counts as having completed a scene if they organized or participated in a scene that was stopped. Showing the last <b>{{this.days}}</b> days.</p>
+      </div>
+
+      <div class="col-md-auto">
+        <div class="d-flex align-items-end gap-2">
+          <div>
+            <label class="form-label mb-1" for="sceneActivityDays">Days</label>
+            <Input @type="number" @min="1" class="form-control" id="sceneActivityDays" @value={{this.days}} />
+          </div>
+          <button class="btn btn-primary" type="button" {{on 'click' this.refresh}} disabled={{this.loading}}>
+            {{#if this.loading}}
+            <i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Checking...
+            {{else}}
+            Refresh
+            {{/if}}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{#if this.error}}
+<div class="alert alert-danger" role="alert">{{this.error}}</div>
+{{else if this.chars}}
+<div class="row g-3 mb-3">
+  <div class="col-sm-6 col-lg-4">
+    <div class="card h-100 text-center">
+      <div class="card-body">
+        <div class="fs-3 fw-bold">{{this.chars.length}}</div>
+        <div class="text-muted small">Characters listed</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-lg-4">
+    <div class="card h-100 text-center">
+      <div class="card-body">
+        <div class="fs-3 fw-bold">{{this.neverCount}}</div>
+        <div class="text-muted small">Never completed a scene</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-lg-4">
+    <div class="card h-100 text-center">
+      <div class="card-body">
+        <div class="fs-3 fw-bold">{{this.days}}</div>
+        <div class="text-muted small">Days checked</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>Characters</span>
+    <span class="badge bg-secondary">{{this.chars.length}}</span>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Last Completed Scene</th>
+          <th class="text-end">Days Since</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {{#each this.chars as |char|}}
+        <tr>
+          <td>
+            <LinkTo @route="char" @model={{char.id}}>{{char.name}}</LinkTo>
+            {{#if char.npc}}<span class="badge bg-secondary ms-2">NPC</span>{{/if}}
+          </td>
+          <td>{{if char.last_scene char.last_scene 'Never'}}</td>
+          <td class="text-end">
+            {{#if char.never}}
+            <span class="badge bg-warning text-dark">Never</span>
+            {{else}}
+            <span class="badge bg-secondary">{{char.days_since}}</span>
+            {{/if}}
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>
+{{else}}
+<div class="card">
+  <div class="card-body text-center text-muted py-4">
+    <i class="fa fa-check-circle fa-2x mb-2" aria-hidden="true"></i>
+    <p class="mb-0">Everyone has completed a scene in the last {{this.days}} days.</p>
+  </div>
+</div>
+{{/if}}
+
+<FlashMessages />

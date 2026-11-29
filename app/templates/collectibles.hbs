@@ -1,0 +1,96 @@
+{{page-title 'Collectibles'}}
+
+<h1>Collectibles</h1>
+
+<p>Collectibles are one-of-a-kind items. Only one character can hold an item at a time; when you give
+one up, somebody else can claim it.</p>
+
+{{#if this.model.items}}
+<div class="collectible-grid">
+  {{#each this.model.items as |item|}}
+  <div class="card collectible-card">
+    <div class="collectible-card-head">
+      <h3 class="collectible-card-name">{{item.name}}</h3>
+      {{#if item.holder}}
+      <span class="collectible-badge">Held</span>
+      {{else}}
+      <span class="collectible-badge is-free">Unclaimed</span>
+      {{/if}}
+    </div>
+    <p class="collectible-card-description">{{item.description}}</p>
+    <div class="collectible-card-holder">
+      {{#if item.holder}}
+      <CharIconTiny @char={{item.holder}} />
+      <span>{{item.holder}}</span>
+      {{else}}
+      <span class="collectible-card-nobody">Nobody is holding this.</span>
+      {{/if}}
+    </div>
+    <div class="collectible-card-actions">
+      {{#if item.available}}
+      <button class="btn btn-primary btn-sm" {{action "claim" item}}>Claim</button>
+      {{/if}}
+      {{#if item.held_by_me}}
+      <button class="btn btn-secondary btn-sm" {{action "release" item}}>Give Back</button>
+      {{/if}}
+      {{#if this.model.can_manage}}
+      {{#if item.holder}}
+      <button class="btn btn-warning btn-sm" {{action "release" item}}>Force Release</button>
+      {{/if}}
+      <button class="btn btn-danger btn-sm" {{action "deleteItem" item}}>Delete</button>
+      {{/if}}
+    </div>
+  </div>
+  {{/each}}
+</div>
+{{else}}
+<div class="alert alert-info">There are no collectibles yet.</div>
+{{/if}}
+
+{{#if this.model.can_manage}}
+<hr />
+
+<h2>Manage Collectibles</h2>
+
+<div class="collectible-manage">
+  <div class="card collectible-manage-panel">
+    <h3>Create</h3>
+    <div class="form-group">
+      <label>Name</label>
+      {{input value=this.newName class="form-control" placeholder="Name"}}
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      {{textarea value=this.newDescription class="form-control" rows="2" placeholder="Description"}}
+    </div>
+    <button class="btn btn-primary" {{action "createItem"}}>Create Item</button>
+  </div>
+
+  <div class="card collectible-manage-panel">
+    <h3>Assign or Take Back</h3>
+    <p>Give an item directly to a character, or leave the character blank to take it back to the pool.</p>
+    <div class="form-group">
+      <label>Item</label>
+      {{input value=this.assignItemName class="form-control" placeholder="Item name"}}
+    </div>
+    <div class="form-group">
+      <label>Character</label>
+      {{input value=this.assignCharName class="form-control" placeholder="Character name"}}
+    </div>
+    <button class="btn btn-primary" {{action "assignItem"}}>Assign Item</button>
+  </div>
+
+  <div class="card collectible-manage-panel">
+    <h3>Edit Description</h3>
+    <div class="form-group">
+      <label>Item</label>
+      {{input value=this.editItemName class="form-control" placeholder="Item name"}}
+    </div>
+    <div class="form-group">
+      <label>New Description</label>
+      {{textarea value=this.editDescription class="form-control" rows="2" placeholder="New description"}}
+    </div>
+    <button class="btn btn-primary" {{action "updateDescription"}}>Save Description</button>
+  </div>
+</div>
+{{/if}}

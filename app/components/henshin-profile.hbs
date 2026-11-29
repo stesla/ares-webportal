@@ -1,0 +1,58 @@
+<div class="henshin-profile">
+  {{#if this.loading}}
+    <p class="text-muted">Loading henshins...</p>
+  {{else if this.error}}
+    <div class="alert alert-danger">{{this.error}}</div>
+  {{else}}
+    <div class="row">
+      {{#if this.baseForm}}
+        <div class="col-lg-6">
+          <div class="card card-default henshin-profile-card mb-3 {{if this.baseForm.active 'border-success'}}">
+            <div class="card-body">
+              <h4 class="card-title mb-1">
+                <span style="color: {{this.baseForm.color_hex}}">{{this.baseForm.name}}</span>
+                <span class="badge bg-secondary ms-2">Base Form</span>
+                {{#if this.baseForm.active}}
+                  <span class="badge bg-success ms-2">Active</span>
+                {{/if}}
+              </h4>
+
+              <p class="text-muted mb-0"><em>True form</em></p>
+
+              {{#if this.baseForm.shortdesc}}
+                <div class="henshin-profile-shortdesc"><AnsiFormat @text={{this.baseForm.shortdesc_html}} /></div>
+              {{/if}}
+
+              {{#if this.baseForm.description}}
+                <div class="henshin-profile-description"><AnsiFormat @text={{this.baseForm.description_html}} /></div>
+              {{/if}}
+            </div>
+          </div>
+        </div>
+      {{/if}}
+
+      {{#each this.forms as |form|}}
+        <div class="col-lg-6">
+          <div class="card card-default henshin-profile-card mb-3 {{if form.active 'border-success'}}">
+            <div class="card-body">
+              <h4 class="card-title mb-1">
+                <span style="color: {{form.color_hex}}">{{form.name}}</span>
+                {{#if form.active}}
+                  <span class="badge bg-success ms-2">Active</span>
+                {{/if}}
+              </h4>
+
+              {{#if form.shortdesc}}
+                <div class="henshin-profile-shortdesc"><AnsiFormat @text={{form.shortdesc_html}} /></div>
+              {{/if}}
+
+              {{#if form.description}}
+                <div class="henshin-profile-description"><AnsiFormat @text={{form.description_html}} /></div>
+              {{/if}}
+            </div>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+</div>

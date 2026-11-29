@@ -1,0 +1,7 @@
+# Add this entry to the `top_navbar` list in
+# aresmush/game/config/website.yml (Admin -> Setup -> Website in the portal).
+#
+# Merge it into the existing list - don't replace the whole file.
+top_navbar:
+  - title: Henshin
+    route: henshin

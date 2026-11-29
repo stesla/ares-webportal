@@ -1,0 +1,72 @@
+.henshin-current {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.henshin-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.henshin-swatch {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.henshin-swatch.selected {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px #6c8fe0;
+}
+
+.henshin-name-preview {
+  font-size: 1.1rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.henshin-color-dot {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  border-radius: 50%;
+}
+
+.henshin-desc-editor {
+  width: 100%;
+}
+
+.henshin-desc-preview {
+  max-height: 220px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.henshin-form-card .action-buttons {
+  gap: 0.35rem;
+}
+
+.henshin-preview-card {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.henshin-profile-card {
+  height: 100%;
+}
+
+.henshin-profile-shortdesc {
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.henshin-profile-description {
+  white-space: normal;
+}

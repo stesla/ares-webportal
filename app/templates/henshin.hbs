@@ -1,0 +1,223 @@
+{{page-title 'Henshin'}}
+
+<h1>Henshin</h1>
+
+{{#if this.model.error}}
+  <div class="alert alert-danger">{{this.model.error}}</div>
+{{else}}
+  <p class="lead">
+  Transformation forms let you change how your character appears without changing
+  your real name. Login, logout, and alts all keep using
+  <strong>{{this.model.character.name}}</strong>.
+</p>
+
+<div class="alert alert-info henshin-current {{if this.model.transformed 'henshin-transformed'}}">
+  {{#if this.model.transformed}}
+    You are currently wearing
+    <strong style="color: {{this.model.active_color_hex}}">{{this.model.active_form}}</strong>.
+  {{else}}
+    You are in your true form, <strong>{{this.model.character.name}}</strong>.
+  {{/if}}
+</div>
+
+<div class="row">
+  <div class="col-lg-5">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h3 class="mb-0">Your Forms</h3>
+      {{#if this.model.can_add}}
+        <button type="button" class="btn btn-sm btn-primary" {{on 'click' this.newForm}}>
+          New Form
+        </button>
+      {{/if}}
+    </div>
+
+    <p class="hint">
+      {{this.model.forms.length}} of {{this.model.max_forms}} forms used. Activate a form to wear it;
+      your true short description and description are restored when you return.
+    </p>
+
+    <div class="card henshin-form-card henshin-base-form-card mb-3 {{unless this.model.transformed 'border-success'}}">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+          <h5 class="card-title mb-1">
+            <span style="color: {{this.model.true_form_color_hex}}">{{this.model.character.name}}</span>
+            <span class="badge bg-secondary ms-2">Base Form</span>
+            {{#unless this.model.transformed}}
+              <span class="badge bg-success ms-2">Active</span>
+            {{/unless}}
+          </h5>
+        </div>
+
+        {{#if this.model.true_form_shortdesc}}
+          <p class="card-text henshin-shortdesc">{{this.model.true_form_shortdesc}}</p>
+        {{else}}
+          <p class="card-text text-muted"><em>No short description.</em></p>
+        {{/if}}
+
+        <div class="action-buttons">
+          <button type="button" class="btn btn-sm btn-secondary" {{on 'click' this.editTrueForm}}>
+            Edit
+          </button>
+          {{#if this.model.transformed}}
+            <button type="button" class="btn btn-sm btn-secondary" {{on 'click' this.revert}}>
+              Return to True Form
+            </button>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+
+    {{#each this.model.forms as |form|}}
+      <div class="card henshin-form-card mb-3 {{if form.active 'border-success'}}">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <h5 class="card-title mb-1">
+              <span style="color: {{form.color_hex}}">{{form.name}}</span>
+              {{#if form.active}}
+                <span class="badge bg-success ms-2">Active</span>
+              {{/if}}
+            </h5>
+          </div>
+
+          {{#if form.shortdesc}}
+            <p class="card-text henshin-shortdesc">{{form.shortdesc}}</p>
+          {{else}}
+            <p class="card-text text-muted"><em>No short description.</em></p>
+          {{/if}}
+
+          <div class="action-buttons">
+            {{#unless form.active}}
+              <button type="button" class="btn btn-sm btn-success" {{on 'click' (fn this.activate form)}}>
+                Activate
+              </button>
+            {{/unless}}
+            <button type="button" class="btn btn-sm btn-secondary" {{on 'click' (fn this.edit form)}}>
+              Edit
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-danger" {{on 'click' (fn this.remove form)}}>
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    {{else}}
+      <div class="alert alert-secondary">
+        You haven't created any forms yet. Press <strong>New Form</strong> to make your first transformation.
+      </div>
+    {{/each}}
+  </div>
+
+  <div class="col-lg-7">
+    <h3>
+      {{#if this.editingTrueForm}}
+        Edit: Base Form
+      {{else}}
+        {{#if this.originalName}}
+          Edit: {{this.originalName}}
+        {{else}}
+          New Form
+        {{/if}}
+      {{/if}}
+    </h3>
+
+    {{#if this.editingTrueForm}}
+      <div class="form-item">
+        <div class="form-item-label">True Form:</div>
+        <div class="form-item-entry">
+          <span style="color: {{this.colorPreview}}">{{this.model.character.name}}</span>
+          <p class="hint">Your real name cannot be changed.</p>
+        </div>
+      </div>
+    {{else}}
+      <div class="form-item">
+        <div class="form-item-label">Form Name:</div>
+        <div class="form-item-entry">
+          <Input @type="text" @value={{this.editingForm.name}} size={{30}} maxlength={{this.model.max_name_length}} />
+          <p class="hint">Shown in henshin displays. Your real name is never changed.</p>
+        </div>
+      </div>
+    {{/if}}
+
+    <div class="form-item">
+      <div class="form-item-label">Name Color:</div>
+      <div class="form-item-entry">
+        <div class="henshin-swatches">
+          {{#each this.model.colors as |color|}}
+            <button type="button"
+              class="henshin-swatch {{if (eq this.editingForm.color color.code) 'selected'}}"
+              style="background-color: {{color.preview}}"
+              title={{color.name}}
+              aria-label={{color.name}}
+              {{on 'click' (fn this.chooseColor color.code)}}></button>
+          {{/each}}
+        </div>
+
+        <div class="henshin-name-preview">
+          <span class="henshin-color-dot" style="background-color: {{this.colorPreview}}"></span>
+          <span style="color: {{this.colorPreview}}">{{this.previewName}}</span>
+        </div>
+
+        {{#if this.model.allow_custom_colors}}
+          <Input @type="text" @value={{this.editingForm.color}} size={{16}} placeholder="%xh%xm" />
+          {{#if this.editingTrueForm}}
+            <p class="hint">
+              Advanced: any Ares color code such as <code>%xh%xm</code>. Leave blank to use no custom color.
+            </p>
+          {{else}}
+            <p class="hint">
+              Advanced: any Ares color code such as <code>%xh%xm</code>. Leave blank for the default color.
+            </p>
+          {{/if}}
+        {{/if}}
+      </div>
+    </div>
+
+    <div class="form-item">
+      <div class="form-item-label">Short Description:</div>
+      <div class="form-item-entry">
+        <Input @type="text" @value={{this.editingForm.shortdesc}} size={{60}} maxlength={{this.model.max_shortdesc_length}} />
+        {{#if this.editingTrueForm}}
+          <p class="hint">Shown in form lists and on your profile while you are not transformed.</p>
+        {{else}}
+          <p class="hint">One or two lines, shown in form lists and on your profile.</p>
+        {{/if}}
+      </div>
+    </div>
+
+    <div class="form-item">
+      <div class="form-item-label">Description:</div>
+      <div class="form-item-entry">
+        <Textarea @value={{this.editingForm.description}} rows={{10}} cols={{80}} class="henshin-desc-editor" />
+        {{#if this.editingTrueForm}}
+          <p class="hint">Markdown is fine. This is your normal description while you are not transformed.</p>
+        {{else}}
+          <p class="hint">
+            Markdown is fine. While this form is active it replaces your character's description for
+            <code>look</code> and your profile page.
+          </p>
+        {{/if}}
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button type="button" class="btn btn-primary" {{on 'click' this.save}}>
+        {{#if this.editingTrueForm}}Save Base Form{{else}}Save Form{{/if}}
+      </button>
+      <button type="button" class="btn btn-secondary" {{on 'click' this.newForm}}>Clear</button>
+    </div>
+
+    {{#if this.editingForm.name}}
+      <div class="card henshin-preview-card mt-4">
+        <div class="card-body">
+          <h6 class="text-muted">
+            {{#if this.editingTrueForm}}Base Form Preview{{else}}Preview{{/if}}
+          </h6>
+          <h4 style="color: {{this.colorPreview}}">{{this.previewName}}</h4>
+          <p class="mb-2">{{this.editingForm.shortdesc}}</p>
+          <div class="henshin-desc-preview">{{this.editingForm.description}}</div>
+        </div>
+      </div>
+    {{/if}}
+  </div>
+</div>
+{{/if}}

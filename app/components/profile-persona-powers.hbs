@@ -1,0 +1,38 @@
+<div class="profile-persona-powers">
+
+  <h4>Daily Footprint</h4>
+  {{#if @char.custom.daily_footprint}}
+    <AnsiFormat @text={{@char.custom.daily_footprint}} />
+  {{else}}
+    <p class="text-muted">Not set.</p>
+  {{/if}}
+
+  <h4>Civilian Life</h4>
+  {{#if @char.custom.civilian_life}}
+    <AnsiFormat @text={{@char.custom.civilian_life}} />
+  {{else}}
+    <p class="text-muted">Not set.</p>
+  {{/if}}
+
+  <h4>Background</h4>
+  {{#if @char.background}}
+    <AnsiFormat @text={{@char.background}} />
+  {{else}}
+    <p class="text-muted">Not set.</p>
+  {{/if}}
+
+  <h4>Magical Kit Summary</h4>
+  {{#if @char.custom.magical_kit}}
+    <AnsiFormat @text={{@char.custom.magical_kit}} />
+  {{else}}
+    <p class="text-muted">Not set.</p>
+  {{/if}}
+
+  <h4>OOC Notes</h4>
+  {{#if @char.custom.ooc_notes}}
+    <AnsiFormat @text={{@char.custom.ooc_notes}} />
+  {{else}}
+    <p class="text-muted">Not set.</p>
+  {{/if}}
+
+</div>

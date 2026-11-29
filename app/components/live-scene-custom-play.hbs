@@ -1,0 +1,29 @@
+{{#unless this.loading}}
+  {{#unless this.error}}
+    {{#if this.forms.length}}
+      <li><h6 class="dropdown-header">Henshin: {{this.characterName}}</h6></li>
+
+      {{#each this.forms as |form|}}
+        <li>
+          <button type="button"
+            class="dropdown-item {{if form.active 'active'}}"
+            disabled={{form.active}}
+            {{on 'click' (fn this.activate form)}}>
+            {{form.name}}
+            {{#if form.active}}
+              <span class="badge bg-success ms-2">Active</span>
+            {{/if}}
+          </button>
+        </li>
+      {{/each}}
+
+      {{#if this.activeForm}}
+        <li>
+          <button type="button" class="dropdown-item" {{on 'click' this.revert}}>
+            Return to True Form
+          </button>
+        </li>
+      {{/if}}
+    {{/if}}
+  {{/unless}}
+{{/unless}}

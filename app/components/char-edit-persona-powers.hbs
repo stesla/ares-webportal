@@ -1,0 +1,38 @@
+{{#if @char.custom.personapowers_locked}}
+  <p class="text-muted">
+    This sheet is locked now that the app has been approved. Ask staff if
+    something needs to change.
+  </p>
+{{/if}}
+
+<h4>Daily Footprint</h4>
+{{#if @char.custom.personapowers_locked}}
+  <Textarea @value={{@char.custom.daily_footprint}} cols={{80}} rows={{6}}
+    disabled={{true}} />
+{{else}}
+  <MarkdownEditor @text={{@char.custom.daily_footprint}} rows={{6}} />
+{{/if}}
+
+<h4>Civilian Life</h4>
+{{#if @char.custom.personapowers_locked}}
+  <Textarea @value={{@char.custom.civilian_life}} cols={{80}} rows={{6}}
+    disabled={{true}} />
+{{else}}
+  <MarkdownEditor @text={{@char.custom.civilian_life}} rows={{6}} />
+{{/if}}
+
+<h4>Magical Kit Summary</h4>
+{{#if @char.custom.personapowers_locked}}
+  <Textarea @value={{@char.custom.magical_kit}} cols={{80}} rows={{6}}
+    disabled={{true}} />
+{{else}}
+  <MarkdownEditor @text={{@char.custom.magical_kit}} rows={{6}} />
+{{/if}}
+
+<h4>OOC Notes</h4>
+{{#if @char.custom.personapowers_locked}}
+  <Textarea @value={{@char.custom.ooc_notes}} cols={{80}} rows={{6}}
+    disabled={{true}} />
+{{else}}
+  <MarkdownEditor @text={{@char.custom.ooc_notes}} rows={{6}} />
+{{/if}}
